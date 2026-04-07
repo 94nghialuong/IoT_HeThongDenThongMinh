@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "internet": true,
+  "author": "Nghĩa Lương Văn",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -47.7, "left": 167.4, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 196, "left": 213.42, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 92.4, "left": -169, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 147.95,
+      "left": -124.8,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -44.8,
+      "left": -258.4,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0", "h-38.4", "v-96", "h-172.8", "v48" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "v19.2", "h-307.46", "v-144" ] ],
+    [ "esp:GND.1", "r1:2", "black", [ "h0" ] ],
+    [ "led1:A", "esp:14", "green", [ "v0" ] ],
+    [ "pir1:OUT", "esp:19", "green", [ "v0", "h-96.14", "v-153.6" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h57.6", "v57.6" ] ],
+    [ "pir1:VCC", "esp:3V3", "red", [ "v9.6", "h76.8", "v-364.8", "h-355.2", "v96" ] ],
+    [ "led1:C", "r1:1", "green", [ "v19.2", "h0.4" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h48", "v172.4" ] ],
+    [ "ldr1:AO", "esp:35", "green", [ "h19.2", "v76.1" ] ]
+  ],
+  "dependencies": {}
+}
