@@ -1,0 +1,479 @@
+[
+    {
+        "id": "3553861142e4d55f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "mqtt_in",
+        "type": "mqtt in",
+        "z": "3553861142e4d55f",
+        "name": "ESP32 DATA",
+        "topic": "nghia/esp32/data",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 370,
+        "y": 340,
+        "wires": [
+            [
+                "func_parse"
+            ]
+        ]
+    },
+    {
+        "id": "func_parse",
+        "type": "function",
+        "z": "3553861142e4d55f",
+        "name": "Tách String",
+        "func": "var parts = msg.payload.split(\"|\");\nvar data = {};\n\nparts.forEach(p => {\n    let kv = p.split(\":\");\n    data[kv[0]] = kv[1];\n});\n\nreturn [\n    { payload: data.T },\n    { payload: data.H },\n    { payload: data.L },\n    { payload: data.M },\n    { payload: data.LED },\n    { payload: data.MODE }\n];",
+        "outputs": 6,
+        "x": 550,
+        "y": 340,
+        "wires": [
+            [
+                "6c1710bb4df0d758"
+            ],
+            [
+                "b4e882a601b86b53"
+            ],
+            [
+                "1bf496d4944f1960"
+            ],
+            [
+                "eabbe6971fafd726"
+            ],
+            [
+                "1b9641ead20101d7"
+            ],
+            [
+                "ae0e3f1595255fb8"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out",
+        "type": "mqtt out",
+        "z": "3553861142e4d55f",
+        "name": "ESP32 CONTROL",
+        "topic": "nghia/esp32/control",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 590,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "6c1710bb4df0d758",
+        "type": "ui_gauge",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "group": "e897fa23c479018f",
+        "order": 1,
+        "width": 7,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Nhiệt độ",
+        "label": "*C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 800,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "b4e882a601b86b53",
+        "type": "ui_gauge",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "group": "e897fa23c479018f",
+        "order": 2,
+        "width": 7,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Độ ẩm không khí",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 830,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "1bf496d4944f1960",
+        "type": "ui_gauge",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "group": "e897fa23c479018f",
+        "order": 3,
+        "width": 7,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Cường độ ánh sáng",
+        "label": "",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "5000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 840,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "e196ae92b78b7525",
+        "type": "ui_text",
+        "z": "3553861142e4d55f",
+        "group": "7faaa6315e64fa25",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "",
+        "label": "Chuyển động",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 990,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "1b9641ead20101d7",
+        "type": "ui_text",
+        "z": "3553861142e4d55f",
+        "group": "7faaa6315e64fa25",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "",
+        "label": "Trạng thái đèn",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 800,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "cc47e590f4fed3de",
+        "type": "ui_switch",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "label": "Bật đèn",
+        "tooltip": "",
+        "group": "7faaa6315e64fa25",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "LED:ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "LED:OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 340,
+        "y": 560,
+        "wires": [
+            [
+                "mqtt_out"
+            ]
+        ]
+    },
+    {
+        "id": "695440c1ede26ec8",
+        "type": "ui_switch",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "label": "Chế độ AUTO",
+        "tooltip": "",
+        "group": "7faaa6315e64fa25",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "MODE:AUTO",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "MODE:MANUAL",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 340,
+        "y": 680,
+        "wires": [
+            [
+                "mqtt_out"
+            ]
+        ]
+    },
+    {
+        "id": "eabbe6971fafd726",
+        "type": "function",
+        "z": "3553861142e4d55f",
+        "name": "Cảnh báo",
+        "func": "if (msg.payload == \"1\") {\n\n    var ui = { payload: \"🚨 CÓ NGƯỜI!\" };\n    var toast = { payload: \"⚠️ PHÁT HIỆN CHUYỂN ĐỘNG\" };\n\n    var mail = {\n        topic: \"CẢNH BÁO CÓ CHUYỂN ĐỘNG\",\n        payload: \"Phát hiện chuyển động và hệ thống tự động bật đèn! \" + new Date().toLocaleString()\n    };\n\n    return [ui, toast, mail];\n\n} else {\n    return [{ payload: \"Không có gì\" }, null, null];\n}",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 400,
+        "wires": [
+            [
+                "e196ae92b78b7525"
+            ],
+            [],
+            [
+                "80330d6661c01697"
+            ]
+        ]
+    },
+    {
+        "id": "ae0e3f1595255fb8",
+        "type": "ui_text",
+        "z": "3553861142e4d55f",
+        "group": "7faaa6315e64fa25",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Chế độ",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 780,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "c390680c4f30da12",
+        "type": "function",
+        "z": "3553861142e4d55f",
+        "name": "THRESHOLD",
+        "func": "// output 1: gửi MQTT\n// output 2: gửi gauge/chart\n\nvar value = Number(msg.payload);\n\n// gửi MQTT (string)\nvar msg1 = {\n    payload: \"THRESHOLD:\" + value\n};\n\n// gửi hiển thị (number)\nvar msg2 = {\n    payload: value\n};\n\nreturn [msg1, msg2];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 460,
+        "wires": [
+            [
+                "mqtt_out"
+            ],
+            [
+                "92ef43ec32052fd2"
+            ]
+        ]
+    },
+    {
+        "id": "f357b7ba829b7930",
+        "type": "ui_slider",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "label": "Ngưỡng ánh sáng",
+        "tooltip": "",
+        "group": "7faaa6315e64fa25",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "4095",
+        "step": "",
+        "className": "",
+        "x": 230,
+        "y": 460,
+        "wires": [
+            [
+                "c390680c4f30da12"
+            ]
+        ]
+    },
+    {
+        "id": "92ef43ec32052fd2",
+        "type": "ui_gauge",
+        "z": "3553861142e4d55f",
+        "name": "",
+        "group": "e897fa23c479018f",
+        "order": 4,
+        "width": 7,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Ngưỡng ánh sáng",
+        "label": "",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "5000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 610,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "80330d6661c01697",
+        "type": "e-mail",
+        "z": "3553861142e4d55f",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "22T1020255@husc.edu.vn",
+        "dname": "",
+        "x": 1080,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "Nghiane",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e897fa23c479018f",
+        "type": "ui_group",
+        "name": "GIÁM SÁT THÔNG TIN",
+        "tab": "7dea7b1f4cedd424",
+        "order": 1,
+        "disp": true,
+        "width": 14,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7faaa6315e64fa25",
+        "type": "ui_group",
+        "name": "ĐIỀU KHIỂN",
+        "tab": "7dea7b1f4cedd424",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7dea7b1f4cedd424",
+        "type": "ui_tab",
+        "name": "HỆ THỐNG ĐIỀU KHIỂN ÁNH SÁNG THÔNG MINH",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8cccbf4af97ec1d9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-email": "5.2.1"
+        }
+    }
+]
